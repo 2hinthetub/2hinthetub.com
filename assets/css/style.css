@@ -4924,3 +4924,17 @@ html[lang="ko"] .work[data-work="adidas"] .campaign-intro {
   .lect-slide:not(.lect-cover):not(.ad-cover) > .t.lect-feed-hint { font-size: 11px; }
   .lect-slide .lect-slide-feed { gap: 6px; margin-top: 32px; }
 }
+
+/* text can't be selected anywhere on the site */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ...except the email address and phone number on the card */
+.bizcard-contact a {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
