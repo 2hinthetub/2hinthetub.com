@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var KO = {
     'bio': '<span class="ko-small">안녕하세요, 박나현 입니다. 디자인을 시작으로 기획과 프로젝트 운영까지 경험의 범위를 넓혀왔습니다. 아이디어가 하나의 결과물로 완성되는 과정과, 그 과정에서 다양한 사람들과 함께 만들어가는 일을 좋아합니다. 분야를 구분하기보다, 더 나은 경험을 만들기 위한 방법을 꾸준히 고민하고 있습니다.</span> <span class="card-trigger" role="button" tabindex="0">명함 받기</span>',
-    'about-intro': '안녕하세요, 박나현 입니다.<br>디자인을 시작으로 기획과 프로젝트 운영까지 경험의 범위를 넓혀왔습니다. 아이디어가 하나의 결과물로 완성되는 과정과, 그 과정에서 다양한 사람들과 함께 만들어가는 일을 좋아합니다. 분야를 구분하기보다, 더 나은 경험을 만들기 위한 방법을 꾸준히 고민하고 있습니다.<br><br>제가 생각하는 좋은 디자인은 보는 사람의 마음에 오래 남는 장면을 만드는 것입니다. 사물 하나에 담긴 기억, 잠시 멈춰 선 순간의 온기, &ldquo;이런 것도 하는구나&rdquo; 하는 작은 발견처럼요. 그래서 무엇을 보여줄지보다, 보는 사람이 어떤 마음으로 받아들일지를 먼저 생각합니다.<br><br>모든 일은 사람과의 일이라고 생각합니다. 함께 일하는 사람들에게서 자극과 영감을 얻고, 그 경험을 다시 작업으로 이어 갑니다. 브랜드와 사람, 그리고 함께 만드는 사람들 사이에 좋은 영향을 주고받는 관계를 만드는 것. 그것이 제가 디자인과 기획을 계속하는 이유입니다.',
+    'about-intro': '안녕하세요, 박나현입니다.<br>디자인을 바탕으로, 아이디어가 결과물이 되기까지의 과정을 만들어 왔습니다. 그 과정을 사람들과 함께하는 일을 좋아하고, 완성된 결과물이 사람들에게 어떻게 닿을지까지 함께 고민합니다.<br><br>좋은 디자인은 보고 난 뒤에도 오래 남는 장면을 만든다고 생각합니다. 오래 간직한 물건이나 지나간 계절처럼, 누구나 하나쯤 품고 있는 기억을 건드리는 장면이요. 그래서 무엇을 보여줄지 정하기 전에, 그것이 사람들에게 어떻게 받아들여질지를 먼저 생각합니다.<br><br>모든 일은 결국 사람과 함께하는 일이라고 생각합니다. 함께 일하는 사람들에게서 에너지와 영감을 얻고, 그것을 다시 작업에 담습니다. 브랜드와 사람, 그리고 함께 만드는 이들 사이에 좋은 영향이 오가는 관계를 만드는 것. 그것이 제가 디자인을 계속하는 이유입니다.',
     'h-career': '경력',
     'career-1': '<span class="ko-small">프로젝트 매니저, 브랜드 커뮤니케이션팀, </span>ideaPLAB',
     'career-2': '<span class="ko-small">브랜드 매니저, </span>You Need My Yogurt',
@@ -716,7 +716,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // genuinely move independently instead of in lockstep.
 
   // Small project title in the header row, centered on the line of
-  // "Designer & project manager." — takes over once the big title has
+  // "Graphic & Content Designer." — takes over once the big title has
   // faded out on scroll (like the reference site's project pages).
   var topTitle = document.createElement('div');
   topTitle.className = 'work-toptitle';
