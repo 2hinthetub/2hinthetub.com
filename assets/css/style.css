@@ -5299,3 +5299,27 @@ html[lang="ko"] .work[data-work="chanel"] .work-about-text { word-break: normal;
 .ad-nl-page { --s: calc((100cqw - var(--g)) / 2 / 1920); }
 .ad-nl-page:not(.ad-nl-page--img) { border-radius: 4px; }
 @media all and (min-width: 813px) { .ad-nl { --g: 16px; } }
+
+/* Ranchu: a little extra breathing room between the symbol and the bookmark images. */
+.work-figure--spaced {
+  margin-top: 48px;
+}
+
+/* Yogurt (KO): slightly tighter tracking so "공간의 다양한" stays on the first line. */
+html[lang="ko"] .work[data-work="yogurt"] .work-about-text { letter-spacing: -0.5px; }
+
+/* Line break shown on desktop only; mobile wraps naturally. */
+@media (max-width: 812px) { br.br-desk { display: none; } }
+
+/* adidas (KO, desktop): keep words whole and tighten tracking so the
+   justified lines end cleanly (line 3 ends on "오프라인 IRL"). */
+@media all and (min-width: 813px) {
+  html[lang="ko"] .work[data-work="adidas"] .work-about-text,
+  html[lang="ko"] .work[data-work="warm"] .work-about-text,
+  html[lang="ko"] .work[data-work="lect"] .work-about-text,
+  html[lang="ko"] .work[data-work="chanel"] .work-about-text {
+    word-break: keep-all;
+    line-break: auto;
+    letter-spacing: -0.7px;
+  }
+}
