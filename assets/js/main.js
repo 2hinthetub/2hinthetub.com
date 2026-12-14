@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'process-5-desc': '데이터 분석 및 리포트 작성',
     'process-6-title': '뉴스레터',
     'process-6-desc': 'Tracker/Follower Growth, Total IMP/ENG, Finding/Implication, Competitors Social Buzz, Social Trend',
+    'campaign-hint': '이미지 홀딩 시 영상이 재생됩니다',
     'campaign-intro-weekend': '아디다스 YEAR END WEEKEND MUSIC LIVE &mdash; WAVE TO EARTH, ZION.T, DJ APRO와 함께한 연말 라이브',
     'campaign-intro-cafe': '아디다스의 첫 F&amp;B 기반 IRL 프로젝트 &mdash; 운동과 문화, 일상이 연결되는 공간에서 펼쳐진 다양한 컬처 프로그램과 사람들의 순간',
     'campaign-intro-jellyfish': 'ADISTAR JELLYFISH의 출시를 기념한 새로운 플레이 공간 &mdash; 빛과 움직임으로 채워진 아케이드에서 펼쳐지는 특별한 플레이',
@@ -125,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'pt-placeholder-result-label': '결과 라벨',
     'brand-header-adidas': '아디다스 코리아 IG 매니지먼트',
     'adidas-role-sub': 'adidaskr / originals_kr 브랜드 채널 운영',
-    'adidas-role-desc': '2024년 11월부터 2026년 2월까지 아디다스 코리아의 소셜 매니지먼트를 맡았습니다. 글로벌 브랜드 캠페인을 한국 계정의 톤앤매너에 맞게 옮겨 전하고, 오프라인 행사와 팝업 현장을 그날의 콘텐츠로 담았습니다.\n\n콘텐츠 플래닝부터 제작, 발행, 데이터 리포트까지 캠페인의 전 과정을 함께하며, 브랜드가 피드 너머로 소비자에게 닿는 방법을 고민했습니다.',
+    'adidas-role-desc': '2024년부터 2026년 2월까지 아디다스 코리아의 소셜 매니지먼트를 담당했습니다. 글로벌 브랜드의 툴킷에 맞춰 한국 계정의 T&M에 맞게 옮겨 전하고, 오프라인 IRL 행사와 팝업 현장을 그날의 콘텐츠로 담았습니다.\n\n콘텐츠 플래닝부터 콘텐츠 촬영, 카피라이팅, 발행, 데이터 리포트까지 소셜 운영 전반을 맡아 브랜드가 피드 너머의 소비자에게 닿는 방법을 고민했습니다.',
     'lect-role-sub': 'LECT house IG 운영 · 브랜딩',
     'lect-role-desc': 'LECT house의 브랜딩과 소셜 운영을 맡았습니다. 고르고 모은 것들을 오프라인에서 만나는 취향의 공간이라는 브랜드의 방향을 정리하고, 이를 인스타그램 캐러셀의 톤앤매너로 옮겼습니다.\n\n시즌마다 바뀌는 프로젝트에 맞춰 에디토리얼 콘텐츠를 기획하고 제작할 수 있도록 가이드를 만들었으며, 팀이 함께 쓰는 소셜 콘텐츠 캘린더를 만들어 운영 방식으로 정착시켰습니다. 팬들이 좋아하는 브랜드를 더 깊이 알아갈 수 있도록, 공간 너머에서도 이어지는 이야기를 고민했습니다.',
     'ig-story-viewall': '전체보기',
@@ -2357,4 +2358,44 @@ document.addEventListener('DOMContentLoaded', function () {
     v.setAttribute('controlslist', 'nodownload');
     v.setAttribute('disablepictureinpicture', '');
   });
+})();
+
+// Perf: only autoplay loops that are actually on screen keep decoding.
+// Every work's background clips used to play at once (~19 at a time, most
+// off-screen or in hidden works), which made page scrolling stutter.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) offscreen.delete(v); else offscreen.add(v);
+      if (e.isIntersecting) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '200px 200px' });
+  var seen = new WeakSet();
+  var offscreen = new WeakSet();
+  // other code (carousel clone passes) calls play() on every autoplay clip;
+  // veto that for clips the observer last saw off-screen
+  document.addEventListener('play', function (e) {
+    if (offscreen.has(e.target)) e.target.pause();
+  }, true);
+  function watch(root) {
+    (root.matches && root.matches('video[autoplay]') ? [root] : [])
+      .concat([].slice.call(root.querySelectorAll ? root.querySelectorAll('video[autoplay]') : []))
+      .forEach(function (v) {
+        if (seen.has(v)) return; // WeakSet, not a data-attr: cloneNode would copy that
+        seen.add(v);
+        io.observe(v);
+      });
+  }
+  watch(document);
+  // carousels append cloned slides later
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) watch(n); }); });
+  }).observe(document.body, { childList: true, subtree: true });
 })();
