@@ -1301,8 +1301,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ['07', 'Drive'], ['08', 'Fidget'], ['09', 'Have a Drink'],
       ['10', 'Fill the Scents'], ['11', 'Photosynthesize'], ['12', 'Make a Long Call'],
       ['13', 'Ride a Bike'], ['14', 'Work Out'], ['15', 'Bath Time'],
-      ['16', 'Fave Song'], ['17', 'Fave Food'], ['18', 'Take a Pause'],
-      ['19', 'KIT']
+      ['16', 'Fave Song'], ['17', 'Fave Food'], ['18', 'Take a Pause']
     ];
     var loads = {};
     var MAX_PILE = 5;

@@ -5399,3 +5399,18 @@ html[lang="ko"] .work[data-work="yogurt"] .work-about-text { letter-spacing: -0.
     background: #ddd;
   }
 }
+
+/* a PEACE of cake (EN): justified English copy had wide word gaps in a
+   narrow column; allow hyphenation and loosen tracking slightly. */
+html[lang="en"] .work[data-work="peace"] .work-about-text {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  letter-spacing: -0.1px;
+}
+
+/* Figures that stay put on hover (no zoom). */
+.work-figure--still:hover img { transform: none; }
+
+/* Summer: the last image carries its own empty margin on top, so pull it up
+   a little toward the camera image. Percent tracks the column width. */
+.work[data-work="summer"] .work-figure--still { margin-top: -5%; }
