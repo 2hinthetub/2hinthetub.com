@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'work-desc-4': 'Summer Nostalgia를 전하는 이 프로젝트는 누군가의 지나간 여름을 짧은 글과 일러스트로 엮어낸 에디토리얼 북과, 지금의 여름을 담을 일회용 필름 카메라, 여름의 조각을 모은 스티커로 구성됩니다.\n\n책 속 사진은 오래된 디지털카메라로 찍은 듯한 여름의 장면을 Midjourney로 생성해, 누구의 것인지 모를 기억 속에서 저마다의 여름을 떠올리도록 했습니다.',
     'work-cat-5': '브랜드 캠페인 기획<br>비주얼 디렉션<br>콘텐츠 기획 &amp; 디자인',
     'metiers-role-desc': '26 Métiers d’art 컬렉션의 서울 개최를 맞아, 내부 직원을 위한 공방 컬렉션 교육 프로그램 기획에 참여<wbr>했습니다. ONE HOUSE Engagement Journey를 뉴욕의 아침에서 서울의 저녁으로 이어지는 여정으로 구성해, 몰입감 있는 경험을 통해 교육에 집중할 수 있도록 구성했습니다.\n\n팀 내부에서 전체적인 플로우 및 컨셉 기획, 현장 매니지먼트, 영상 비주얼 디렉션, AI 촬영 콘텐츠 디벨롭, 공간 디테일 디자인, GWP 디자인 디렉션을 중점적으로 맡았습니다.',
-    'work-desc-5': 'AMOMENTO 26FW &amp; 캐시미어 컬렉션의 윈터 시즌 캠페인, Project No.51을 가정한 개인 프로젝트입니다.\n\n캠페인 콘셉트부터 에디토리얼 키비주얼, 티징 영상, 소셜 콘텐츠까지 하나의 톤으로 이어지는 브랜드 콘텐츠를 기획하고 제작했습니다.',
+    'work-desc-5': 'AMOMENTO 26FW &amp; 캐시미어 컬렉션의 윈터 시즌 캠페인, Project No.51을 가정한 개인 프로젝트입니다.\n\n26FW 컬렉션은 서양식 옷을 짓던 옛 양장점에서 영감을 받았습니다. 캠페인은 그다음 장면을 상상하며 시작<wbr>됩니다. “양장점에서 옷을 맞춘 사람은 어디로 향할까?” 그 답으로 새 옷을 입고 한 장의 사진을 남기던 오래된 사진관을 떠올렸습니다.\n\n캠페인 콘셉트부터 에디토리얼 키비주얼, 티징 영상, 소셜 콘텐츠까지 하나의 톤으로 이어지는 브랜드 콘텐츠를 기획하고 제작했습니다.',
     'ph-1': 'PLAB <span class="ko-small">소셜 채널 운영</span> (Smore Market / LECT House), <span class="role">PM</span>',
     'ph-2': '<span class="ko-small">하우스 오브 토이스토리 성수</span>, <span class="role">PM</span>',
     'ph-3': 'CHANEL M&eacute;tiers d&rsquo;Art <span class="ko-small">내부 교육 프로그램</span>, <span class="role">APM</span>',
