@@ -5415,15 +5415,17 @@ html[lang="en"] .work[data-work="peace"] .work-about-text {
    a little toward the camera image. Percent tracks the column width. */
 .work[data-work="summer"] .work-figure--still { margin-top: -5%; }
 
-/* Two-frame figure: hard-swaps between two stacked images every 1s so the
-   stickers seem to wiggle. Both frames are transparent, so exactly one shows
-   at a time. main.js adds .is-ready once both have loaded. */
+/* Two-frame figure: the photos are a static base image that never toggles;
+   only two transparent sticker layers on top hard-swap every 1s. The hidden
+   layer stays at .001 (not 0) so the browser keeps it painted and the swap
+   never flashes blank. main.js adds .is-ready once everything has loaded. */
 .work-figure--flip { position: relative; }
-.work-figure--flip img + img { position: absolute; inset: 0; opacity: 0; }
-.work-figure--flip.is-ready img { animation: flip-frame 2s step-end infinite; }
-.work-figure--flip.is-ready img + img { animation-name: flip-frame-alt; }
-@keyframes flip-frame { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes flip-frame-alt { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.work-figure--flip .flip-frame { position: absolute; inset: 0; will-change: opacity; }
+.work-figure--flip .flip-frame + .flip-frame { opacity: .001; }
+.work-figure--flip.is-ready .flip-frame { animation: flip-frame 2s step-end infinite; }
+.work-figure--flip.is-ready .flip-frame + .flip-frame { animation-name: flip-frame-alt; }
+@keyframes flip-frame { 0% { opacity: 1; } 50%, 100% { opacity: .001; } }
+@keyframes flip-frame-alt { 0% { opacity: .001; } 50%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .work-figure--flip.is-ready img { animation: none; }
+  .work-figure--flip.is-ready .flip-frame { animation: none; }
 }
