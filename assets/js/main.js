@@ -2399,10 +2399,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }).observe(document.body, { childList: true, subtree: true });
 })();
 
-/* Two-frame figures: start swapping only when both frames have loaded,
+/* Frame-swap figures: start swapping only when every frame has loaded,
    so the figure never blinks to an empty frame. */
 (function () {
-  document.querySelectorAll('.work-figure--flip').forEach(function (fig) {
+  document.querySelectorAll('.work-figure--flip, .frame-loop').forEach(function (fig) {
     var imgs = Array.prototype.slice.call(fig.querySelectorAll('img'));
     function check() {
       if (imgs.every(function (i) { return i.complete && i.naturalWidth; })) fig.classList.add('is-ready');
