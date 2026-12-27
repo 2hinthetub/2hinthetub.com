@@ -4563,14 +4563,16 @@ body.about-open .home-contact {
 }
 
 .obj-phone-screen {
-  left: calc(44 / 772 * 100%);
-  top: calc(37 / 1556 * 100%);
-  width: calc(684 / 772 * 100%);
-  height: calc(1368 / 1556 * 100%);
+  /* 4px larger than the opening on each side, tucked under the bezel, so no
+     hairline of page background shows between film and frame */
+  left: calc(40 / 772 * 100%);
+  top: calc(33 / 1556 * 100%);
+  width: calc(692 / 772 * 100%);
+  height: calc(1375 / 1556 * 100%);
   object-fit: cover;
   /* the screen's own shape, so the film follows the rounded corners and notch */
-  -webkit-mask: url(../../images/home/adidas-phone-mask.png?v=3) center / 100% 100% no-repeat;
-  mask: url(../../images/home/adidas-phone-mask.png?v=3) center / 100% 100% no-repeat;
+  -webkit-mask: url(../../images/home/adidas-phone-mask.png?v=4) center / 100% 100% no-repeat;
+  mask: url(../../images/home/adidas-phone-mask.png?v=4) center / 100% 100% no-repeat;
 }
 
 .obj-phone-frame {
