@@ -2398,3 +2398,16 @@ document.addEventListener('DOMContentLoaded', function () {
     muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) watch(n); }); });
   }).observe(document.body, { childList: true, subtree: true });
 })();
+
+/* Two-frame figures: start swapping only when both frames have loaded,
+   so the figure never blinks to an empty frame. */
+(function () {
+  document.querySelectorAll('.work-figure--flip').forEach(function (fig) {
+    var imgs = Array.prototype.slice.call(fig.querySelectorAll('img'));
+    function check() {
+      if (imgs.every(function (i) { return i.complete && i.naturalWidth; })) fig.classList.add('is-ready');
+    }
+    imgs.forEach(function (i) { i.addEventListener('load', check); });
+    check();
+  });
+})();
