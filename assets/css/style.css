@@ -5448,3 +5448,9 @@ html[lang="en"] .work[data-work="peace"] .work-about-text {
   .frame-loop.is-ready img + img { animation: none; }
   .frame-loop img:nth-child(4) { opacity: 1; }
 }
+
+/* a PEACE of cake: small closing photo, centred in the column. */
+.work-figure--small-center { width: 46%; margin: 96px 0 120px; align-self: center; }
+@media (max-width: 812px) {
+  .work-figure--small-center { width: 62%; margin: 48px 0 64px; }
+}
