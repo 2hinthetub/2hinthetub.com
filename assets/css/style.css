@@ -1804,6 +1804,15 @@ html[lang="ko"] .campaign-intro {
   --gap: 16px;
   width: 100%;
   height: auto;
+  overflow: hidden;                     /* moved by .roll-belt, not by scrolling */
+  touch-action: pan-y pinch-zoom;
+}
+
+.roll-belt {
+  display: flex;
+  flex: 0 0 100%;
+  gap: var(--gap);
+  will-change: transform;
 }
 
 /* Height is intrinsic (image height + this padding) rather than a fixed
@@ -5312,6 +5321,10 @@ html[lang="ko"] .work[data-work="yogurt"] .work-about-text { letter-spacing: -0.
 
 /* Line break shown on desktop only; mobile wraps naturally. */
 @media (max-width: 812px) { br.br-desk { display: none; } }
+/* Phones too narrow to fit the next word: ending the line here keeps its
+   natural spacing instead of stretching it to the edge. */
+br.br-phone { display: none; }
+@media (max-width: 409px) { br.br-phone { display: inline; } }
 
 /* adidas (KO, desktop): keep words whole and tighten tracking so the
    justified lines end cleanly (line 3 ends on "오프라인 IRL"). */

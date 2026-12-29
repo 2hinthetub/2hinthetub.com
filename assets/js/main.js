@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
     'title-ranchu-idx': '난주',
     'title-summer': '넌 어떤 여름을 떠올릴까?',
     'title-summer-idx': '넌 어떤 여름을 떠올릴까?',
-    'work-desc-4': 'Summer Nostalgia를 전하는 이 프로젝트는 누군가의 지나간 여름을 짧은 글과 일러스트로 엮어낸 에디토리얼 북과, 지금의 여름을 담을 일회용 필름 카메라, 여름의 조각을 모은 스티커로 구성됩니다.\n\n책 속 사진은 오래된 디지털카메라로 찍은 듯한 여름의 장면을 Midjourney로 생성해, 누구의 것인지 모를 기억 속에서 저마다의 여름을 떠올리도록 했습니다.',
+    'work-desc-4': 'Summer Nostalgia를 전하는 이 프로젝트는 누군가의 지나간 여름을 짧은 글과 일러스트로 엮어낸 에디토리얼 북과, 지금의 여름을 담을 일회용 필름 카메라, 여름의 조각을 모은 스티커로 구성됩니다.\n\n책 속 사진은 오래된 디지털카메라로 찍은 듯한 여름의 장면을 <br class="br-phone">Midjourney로 생성해, 누구의 것인지 모를 기억 속에서 저마다의 여름을 떠올리도록 했습니다.',
     'work-cat-5': '브랜드 캠페인 기획<br>비주얼 디렉션<br>콘텐츠 기획 &amp; 디자인',
     'metiers-role-desc': '26 Métiers d’art 컬렉션의 서울 개최를 맞아, 내부 직원을 위한 공방 컬렉션 교육 프로그램 기획에 참여<wbr>했습니다. ONE HOUSE Engagement Journey를 뉴욕의 아침에서 서울의 저녁으로 이어지는 여정으로 구성해, 몰입감 있는 경험을 통해 교육에 집중할 수 있도록 구성했습니다.\n\n팀 내부에서 전체적인 플로우 및 컨셉 기획, 현장 매니지먼트, 영상 비주얼 디렉션, AI 촬영 콘텐츠 디벨롭, 공간 디테일 디자인, GWP 디자인 디렉션을 중점적으로 맡았습니다.',
     'work-desc-5': 'AMOMENTO 26FW &amp; 캐시미어 컬렉션의 윈터 시즌 캠페인, Project No.51을 가정한 개인 프로젝트입니다.\n\n26FW 컬렉션은 서양식 옷을 짓던 옛 양장점에서 영감을 받았습니다. 캠페인은 그다음 장면을 상상하며 시작<wbr>됩니다. “양장점에서 옷을 맞춘 사람은 어디로 향할까?” 그 답으로 새 옷을 입고 한 장의 사진을 남기던 오래된 사진관을 떠올렸습니다.\n\n캠페인 콘셉트부터 에디토리얼 키비주얼, 티징 영상, 소셜 콘텐츠까지 하나의 톤으로 이어지는 브랜드 콘텐츠를 기획하고 제작했습니다.',
@@ -275,7 +275,120 @@ document.addEventListener('DOMContentLoaded', function () {
   // and reruns after media loads (and on resize) since intrinsic video/image
   // sizes — and the viewport itself — can both change after first paint.
 
+  // data-roll="continuous": a steady, unbroken drift (the yogurt plates).
+  // The slots sit on a belt moved by one looping transform animation, not by
+  // scrollLeft: a phone drops the fractions of a pixel that a slow scroll
+  // needs each frame, which made it stutter and lag there. The browser runs
+  // this one itself, at the same px/s on every screen. A sideways swipe or
+  // trackpad scroll moves the animation's own clock, so the drift carries on
+  // from wherever the visitor leaves it.
+  function setUpBelt(track) {
+    var PX_PER_SECOND = 55;
+    var originals = Array.from(track.children);
+    var n = originals.length;
+    if (n < 2) return;
+    var belt = document.createElement('div');
+    belt.className = 'roll-belt';
+    originals.forEach(function (el) { belt.appendChild(el); });
+    track.appendChild(belt);
+
+    var loop = 0;                       // width of one full set, gaps included
+    var anim = null;
+
+    function addPass() {
+      originals.forEach(function (el) {
+        var copy = el.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        belt.appendChild(copy);
+      });
+    }
+    addPass();
+
+    function layout() {
+      var width = belt.children[n].getBoundingClientRect().left - belt.children[0].getBoundingClientRect().left;
+      if (width < 1 || Math.abs(width - loop) < 0.01) return;   // hidden, or unchanged
+      while (belt.children.length * width / n < width + track.clientWidth) addPass();
+      var progress = anim ? (anim.currentTime % anim.effect.getTiming().duration) / anim.effect.getTiming().duration : 0;
+      if (anim) anim.cancel();
+      loop = width;
+      var duration = loop / PX_PER_SECOND * 1000;
+      anim = belt.animate(
+        [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + -loop + 'px,0,0)' }],
+        { duration: duration, iterations: Infinity }
+      );
+      anim.currentTime = progress * duration;
+      // Load every plate up front so none pops in as it reaches the edge.
+      belt.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    }
+
+    // Move the belt by dx px (positive = forward), wrapping either way.
+    function shift(dx) {
+      if (!anim) return;
+      var duration = loop / PX_PER_SECOND * 1000;
+      var t = (anim.currentTime + dx / PX_PER_SECOND * 1000) % duration;
+      anim.currentTime = t < 0 ? t + duration : t;
+    }
+
+    // Touch: follow the finger, then glide to a stop and drift on.
+    var drag = null;
+    var glide = 0;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || !e.isPrimary) return;
+      cancelAnimationFrame(glide);
+      drag = { id: e.pointerId, x0: e.clientX, x: e.clientX, t: e.timeStamp, v: 0, on: false };
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id || !anim) return;
+      if (!drag.on) {
+        if (Math.abs(e.clientX - drag.x0) < 6) return;
+        drag.on = true;
+        drag.x = e.clientX;
+        drag.t = e.timeStamp;
+        anim.pause();
+        track.setPointerCapture(e.pointerId);
+        return;
+      }
+      var dx = drag.x - e.clientX;
+      var dt = Math.max(1, e.timeStamp - drag.t);
+      drag.v = drag.v * 0.6 + (dx / dt) * 0.4;
+      drag.x = e.clientX;
+      drag.t = e.timeStamp;
+      shift(dx);
+    });
+    function release(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var was = drag;
+      drag = null;
+      if (!anim) return;
+      anim.play();
+      if (!was.on || e.timeStamp - was.t > 80) return;
+      var v = was.v;
+      var last = performance.now();
+      glide = requestAnimationFrame(function step(now) {
+        var dt = Math.min(50, Math.max(0, now - last));
+        last = now;
+        shift(v * dt);
+        v *= Math.pow(0.996, dt);
+        if (Math.abs(v) > 0.02) glide = requestAnimationFrame(step);
+      });
+    }
+    track.addEventListener('pointerup', release);
+    track.addEventListener('pointercancel', release);
+
+    track.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // the page's own scroll
+      e.preventDefault();
+      shift(e.deltaX);
+    }, { passive: false });
+
+    layout();
+    campaignTrackRefreshers.push(layout);
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(track);
+    else window.addEventListener('resize', layout);
+  }
+
   document.querySelectorAll('.campaign-track').forEach(function (track) {
+    if (track.dataset.roll === 'continuous') { setUpBelt(track); return; }
     var gap = 8;
     var originals = Array.from(track.children);
     var n = originals.length;
@@ -416,56 +529,6 @@ document.addEventListener('DOMContentLoaded', function () {
       clearTimeout(scrollSettleTimer);
       scrollSettleTimer = setTimeout(function () { userScrolling = false; }, 200);
     });
-
-    // data-roll="continuous" opts a track into a steady, unbroken drift
-    // instead of the step-and-pause roll below (one slot, then a dead 5s
-    // wait) — used for the yogurt plate carousel, which read as too slow/
-    // stuttery for that many small square slots. Driven by its own rAF loop
-    // rather than reusing animateTo(), since that function's whole point is
-    // tweening to a discrete target and settling; continuous motion has no
-    // target to settle at. `programmatic` is held true for as long as we're
-    // actively advancing (not just per-write) for the same reason noted
-    // above — an async 'scroll' event arriving after a premature reset
-    // would wrongly read as the visitor scrolling.
-    //
-    // Deliberately does NOT pause on plain hover (`holding`) — it keeps
-    // rolling under the cursor and only yields for an actual manual scroll
-    // gesture (wheel/trackpad or a touch drag), detected directly off
-    // 'wheel'/'touchmove' rather than the indirect scroll-event trick below,
-    // since that trick depends on `programmatic` having gone false at some
-    // point to tell our own writes apart from the visitor's — which never
-    // happens here, this loop writes every single frame. A short timeout
-    // after the last such event resumes the drift from wherever manual
-    // scrolling left it.
-    if (track.dataset.roll === 'continuous') {
-      var pxPerSecond = 55;
-      var lastTick = null;
-      var manualPause = false;
-      var manualPauseTimer = null;
-      function pauseForManualScroll() {
-        manualPause = true;
-        clearTimeout(manualPauseTimer);
-        manualPauseTimer = setTimeout(function () { manualPause = false; }, 400);
-      }
-      track.addEventListener('wheel', pauseForManualScroll, { passive: true });
-      track.addEventListener('touchmove', pauseForManualScroll, { passive: true });
-
-      function driftTick(now) {
-        if (lastTick === null) lastTick = now;
-        var dt = (now - lastTick) / 1000;
-        lastTick = now;
-        if (manualPause) {
-          programmatic = false;
-        } else {
-          programmatic = true;
-          track.scrollLeft += pxPerSecond * dt;
-          rebaseIfNeeded();
-        }
-        requestAnimationFrame(driftTick);
-      }
-      requestAnimationFrame(driftTick);
-      return;
-    }
 
     var animating = false;
     function animateTo(target, duration) {
