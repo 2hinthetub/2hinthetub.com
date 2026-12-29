@@ -5546,3 +5546,10 @@ html[lang="en"] .work[data-work="peace"] .work-about-text {
 @media (hover: none) and (pointer: coarse) {
   .work-main img:not(.ig-story-grid img) { pointer-events: none; }
 }
+
+/* Desktop: the artwork's clear top margin (13.54% of its width) is cropped
+   so the jar's lid starts level with the first line of the description,
+   35px below the figure's top, at every window width. */
+@media (min-width: 813px) {
+  .yogurt-intro img { margin-top: calc(35px - 13.54%); }
+}
