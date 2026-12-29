@@ -1797,8 +1797,8 @@ html[lang="ko"] .campaign-intro {
    above are height-driven with auto width (mixed aspect-ratio photos/video),
    while these ten plate cutouts are all a uniform 1:1 square, and the ask
    was a specific fractional count visible at once rather than a fixed
-   height. Slot width = (100% - 5*gap) / 5.5 makes 5.5*slot + 5*gap resolve
-   to exactly 100%, i.e. 5 full plates plus a half-cut 6th as a "there's
+   height. Slot width = (100% - 4*gap) / 4.5 makes 4.5*slot + 4*gap resolve
+   to exactly 100%, i.e. 4 full plates plus a half-cut 5th as a "there's
    more" hint, at any container width. */
 .campaign-track.plate-track {
   --gap: 16px;
@@ -1820,8 +1820,8 @@ html[lang="ko"] .campaign-intro {
    is real space around the plate rather than the plate just rendering
    smaller inside a taller fixed box. */
 .campaign-slot.plate-slot {
-  flex: 0 0 calc((100% - 5 * var(--gap)) / 5.5);
-  width: calc((100% - 5 * var(--gap)) / 5.5);
+  flex: 0 0 calc((100% - 4 * var(--gap)) / 4.5);
+  width: calc((100% - 4 * var(--gap)) / 4.5);
   height: auto;
   padding: 22px 0;
   border: none;
@@ -5528,4 +5528,21 @@ html[lang="en"] .work[data-work="peace"] .work-about-text {
 }
 @media (max-width: 480px) {
   .plate-walk { width: 54%; }
+}
+
+/* Phones: the intro artwork is small inside wide clear margins, so it is
+   enlarged and the margins cropped. The story's button moves above the
+   phone; with nothing below to hold still, the closed grid gives its
+   space back. */
+@media (max-width: 812px) {
+  .yogurt-intro img { width: 150%; max-width: none; margin: -7% -25%; }
+  .ig-story { grid-template-areas: "toggle" "view"; row-gap: 24px; }
+  .ig-story-grid[hidden] { display: none; }
+}
+
+/* Touch devices: project pictures don't receive the finger at all, so a
+   long press lands on the block around them and has nothing to save (taps
+   and swipes work on that block). Story thumbnails stay tappable. */
+@media (hover: none) and (pointer: coarse) {
+  .work-main img:not(.ig-story-grid img) { pointer-events: none; }
 }
