@@ -23,11 +23,18 @@
     query.delete('mydevice');
     var rest = query.toString();
     history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
-    window.addEventListener('load', function () {
-      alert(!saved ? '이 브라우저에는 저장할 수 없어요. 시크릿 모드인지 확인해주세요.'
-        : skip ? '이 기기는 방문자 수에서 제외돼요.'
-        : '이 기기도 다시 방문자 수에 포함돼요.');
-    });
+    // On the page itself: some browsers never show an alert().
+    var note = document.createElement('div');
+    note.setAttribute('role', 'status');
+    note.textContent = !saved ? '이 브라우저에는 저장할 수 없어요. 시크릿 모드인지 확인해주세요.'
+      : skip ? '이 기기는 방문자 수에서 제외돼요.'
+      : '이 기기도 다시 방문자 수에 포함돼요.';
+    note.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;' +
+      'box-sizing:border-box;width:max-content;max-width:calc(100vw - 48px);padding:18px 26px;border-radius:14px;' +
+      'background:#111;color:#fff;font-size:15px;line-height:1.5;text-align:center;word-break:keep-all;cursor:pointer';
+    note.addEventListener('click', function () { note.remove(); });
+    document.body.appendChild(note);
+    setTimeout(function () { note.remove(); }, 8000);
     if (skip) return;
   }
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}
