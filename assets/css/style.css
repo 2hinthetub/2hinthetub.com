@@ -1880,8 +1880,8 @@ html[lang="ko"] .campaign-intro {
 
 @media all and (max-width: 480px) {
   .campaign-slot.plate-slot {
-    flex-basis: calc((100% - 1 * var(--gap)) / 1.5);
-    width: calc((100% - 1 * var(--gap)) / 1.5);
+    flex-basis: calc((100% - 1 * var(--gap)) / 1.75);
+    width: calc((100% - 1 * var(--gap)) / 1.75);
   }
 }
 
@@ -5453,4 +5453,66 @@ html[lang="en"] .work[data-work="peace"] .work-about-text {
 .work-figure--small-center { width: 46%; margin: 96px 0 120px; align-self: center; }
 @media (max-width: 812px) {
   .work-figure--small-center { width: 62%; margin: 48px 0 64px; }
+}
+
+/* You Need My Yogurt: the bag character walks along the plate carousel.
+   He faces right while the plates roll left underneath, and the box is
+   pulled down until his feet just rest on the plates' top edge. Children are placed in
+   percent of the box; hover still reaches the plates behind him. */
+.plate-walk {
+  position: relative;
+  z-index: 2;
+  width: 44.8%;
+  aspect-ratio: 673 / 545;
+  margin: -92px auto -56px;
+  pointer-events: none;
+}
+.plate-walk video {
+  position: absolute;
+  left: 12.12%;
+  top: 3.41%;
+  width: 74.80%;
+  height: auto;
+  aspect-ratio: 640 / 708;
+  background: transparent;
+}
+/* One heart on each side: it fades in tiny near the hand, grows to full size
+   while drifting outward, then floats straight on up and fades. The right side
+   answers the left half a cycle later. --fx/--fy are where it starts and
+   --rise how far it floats, all in shares of the heart's own size. */
+.plate-walk .walk-heart {
+  position: absolute;
+  height: auto;
+  opacity: 0;
+  animation: heart-grow 2.8s linear var(--d) infinite backwards;
+}
+.plate-walk .walk-heart--l { left: 0.82%; top: 48.07%; width: 8.42%; --fx: 60%; --fy: 75%; --rise: -42%; --d: 0s; }
+.plate-walk .walk-heart--r { left: 82.5%; top: 24.77%; width: 8.20%; --fx: -10%; --fy: 75%; --rise: -38%; --d: 1.4s; }
+@keyframes heart-grow {
+  0%   { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.15); animation-timing-function: cubic-bezier(.3, .5, .6, .9); }
+  42%  { opacity: 1; transform: translate(0, 0) scale(1); animation-timing-function: linear; }
+  52%  { opacity: 1; transform: translate(0, calc(var(--rise) * .25)) scale(1); animation-timing-function: linear; }
+  88%, 100% { opacity: 0; transform: translate(0, calc(var(--rise) * 1.2)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate-walk .walk-heart { animation: none; opacity: 1; }
+}
+
+/* More air between the rolling plates and the package image below. */
+.plate-walk + .plate-track { margin-bottom: 52px; }
+
+/* Closing logo, the size the symbol had in the first artwork. */
+.yogurt-logo {
+  display: block;
+  width: max(26.5%, 178px);              /* the file has clear margins; the symbol itself is ~2/3 of this */
+  height: auto;
+  margin: 32px auto 40px;
+}
+@media (max-width: 812px) {
+  .plate-walk { width: 44.8%; margin: -36px auto -52px; }
+  .plate-walk + .plate-track { margin-bottom: 28px; }
+  .yogurt-logo { margin: 16px auto 20px; }
+}
+@media (max-width: 480px) {
+  .plate-walk { width: 54%; }
 }
